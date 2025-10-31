@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Store</title>
+<link href="C:/Users/LENOVO/Desktop/UIUXProject/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+/* Navbar */
+.navbar { background: #257cfd; box-shadow: 0 3px 12px rgba(0,0,0,0.35); }
+.nav-link { color: white !important; font-weight: 500; margin-right: 10px; }
+.nav-link:hover { color: #ffeb3b !important; text-decoration: underline; }
+.nav-logo img { max-height: 50px; border-radius: 50%; }
+.nav-icons { font-size: 1.3rem; color: white; margin: 0 15px; position: relative; cursor: pointer; }
+.like-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  background: red;
+  border-radius: 50%;
+  display: none;
+}
+
+/* Search bar */
+.search-bar { position: relative; }
+.search-bar input { padding: 5px 15px; margin-right: 10px; border-radius: 5px; border: none; width: 160px; }
+.search-bar input:focus { outline: none; width: 220px; border: 2px solid #ffd700; }
+.search-bar button { background: #ffb347; color: white; border: none; border-radius: 50%; width: 33px; height: 35px; }
+.search-bar button:hover { background-color: #ffcc33; }
+.autocomplete-list { position: absolute; top: 40px; left: 0; width: 220px; background: white; border-radius: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.15); z-index: 1000; display: none; overflow: hidden; }
+.autocomplete-item { padding: 8px 12px; cursor: pointer; text-align: left; }
+.autocomplete-item:hover { background: #eaf1ff; color: #007bff; }
+
+/* General card styles */
+.book-card { height: 100%; display: flex; flex-direction: column; justify-content: space-between; border-radius: 10px; overflow: hidden; position: relative; transition: 0.2s; }
+.book-card:hover { transform: scale(1.03); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.book-card img { width: 100%; height: 300px; object-fit: cover; background: #f9f9f9; }
+.book-card .card-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
+.book-card h6 { font-size: 1rem; font-weight: 600; margin-bottom: 5px; }
+.book-card p { font-size: 0.85rem; color: #6c757d; margin-bottom: 5px; }
+.like-btn { position: absolute; top: 10px; right: 10px; cursor: pointer; color: #888; font-size: 1.3rem; transition: 0.2s; }
+.like-btn.liked { color: red; transform: scale(1.2); }
+
+/* Badge styles */
+#cartBadge { position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; color: #fff; display: none; justify-content: center; align-items: center; font-weight: bold; background: red; }
+
+/* Sidebar */
+.sidebar { border-right: 1px solid #dee2e6; padding: 15px; border-radius: 10px; background: #f8f9fa; }
+.sidebar h5 { font-weight: 700; margin-bottom: 15px; }
+.filter-label { font-weight: 600; margin-bottom: 5px; display: block; }
+
+@media(max-width: 992px) { .book-card img { height: 250px; } }
+@media(max-width: 768px) { .book-card img { height: 200px; } }
+@media(max-width: 576px) { .book-card img { height: 150px; } }
+
+/* Footer */
+footer { background: #000; color: #fff; text-align: center; padding: 30px 0; margin-top: 40px; }
+.footer-icons a { color: white; margin: 0 10px; font-size: 1.5rem; transition: 0.3s; }
+.footer-icons a:hover { color: #ffcc33; transform: scale(1.2); }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand nav-logo" href="index.html"><img src="logo.jpg" alt="Logo"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html #arrivals">Arrivals</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="books.html">Books</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="search-bar me-3">
+        <input type="text" id="mainSearch" placeholder="Search books">
+        <button id="searchBtn"><i class="fa fa-search"></i></button>
+        <div id="autocomplete" class="autocomplete-list"></div>
+      </div>
+
+      <div class="nav-icons" id="navHeart"><i class="fa fa-heart"></i><span class="like-dot" id="likeDot"></span></div>
+      <div class="nav-icons" id="navCart" onclick="window.location.href='cart.html'"><i class="fa fa-shopping-cart"></i><span id="cartBadge"></span></div>
+      <button class="btn btn-danger ms-2" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Sidebar + Main -->
+<div class="container my-4">
+  <div class="row">
+    <aside class="col-lg-3 sidebar">
+      <h5>Refine Search</h5>
+      <div class="mb-3">
+        <label class="filter-label">Search</label>
+        <input id="searchInput" class="form-control" placeholder="Title or author">
+        <div id="autocompleteSidebar" class="autocomplete-list"></div>
+      </div>
+      <div class="mb-3">
+        <label class="filter-label">Price (Rs.)</label>
+        <div class="d-flex gap-2">
+          <input id="priceMin" type="number" min=100 max=900 class="form-control" placeholder="Min">
+          <input id="priceMax" type="number" min=100 max=900 class="form-control" placeholder="Max">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="filter-label">Discount</label>
+        <select id="discountSelect" class="form-select">
+          <option value="any">Any</option>
+          <option value="0-10">0% - 10%</option>
+          <option value="10-30">10% - 30%</option>
+          <option value="30-60">30% - 60%</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="filter-label">Language</label>
+        <div class="form-check"><input class="form-check-input lang-check" type="checkbox" value="English" id="langEn"><label class="form-check-label" for="langEn">English</label></div>
+        <div class="form-check"><input class="form-check-input lang-check" type="checkbox" value="French" id="langFr"><label class="form-check-label" for="langFr">French</label></div>
+        <div class="form-check"><input class="form-check-input lang-check" type="checkbox" value="Chinese" id="langCh"><label class="form-check-label" for="langCh">Chinese</label></div>
+      </div>
+      <div class="mb-3">
+        <label class="filter-label">Genre</label>
+        <select id="genreSelect" class="form-select">
+          <option value="all">All</option>
+          <option value="Action">Action</option>
+          <option value="Mystery">Mystery</option>
+          <option value="Humour">Humour</option>
+          <option value="Love">Love</option>
+          <option value="GeneralKnowledge">GeneralKnowledge</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="filter-label">Sort By</label>
+        <select id="sortBy" class="form-select">
+          <option value="relevance">Relevance</option>
+          <option value="price-asc">Price Low - High</option>
+          <option value="price-desc">Price High - Low</option>
+        </select>
+      </div>
+      <div class="d-grid gap-2">
+        <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+        <button id="resetFilters" class="btn btn-outline-secondary">Reset</button>
+      </div>
+    </aside>
+
+    <main class="col-lg-9">
+      <div class="row g-3" id="booksGrid"></div>
+      <nav class="mt-4"><ul id="pagination" class="pagination"></ul></nav>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-icons">
+    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+  </div>
+  <p class="mt-3 mb-0">&copy; <span id="year"></span> <strong>Book Bloom</strong> — All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const BOOKS = [
+  {id:1,title:"Action Packed",author:"A. Writer",price:299,discount:10,language:"English",genre:"Action",img:"book-1.png"},
+  {id:2,title:"Mystery Manor",author:"M. Sleuth",price:399,discount:25,language:"English",genre:"Mystery",img:"book-2.png"},
+  {id:3,title:"Laugh Out Loud",author:"C. Comic",price:249,discount:5,language:"English",genre:"Humour",img:"book-3.png"},
+  {id:4,title:"General Knowledge",author:"E. Sage",price:199,discount:30,language:"French",genre:"GeneralKnowledge",img:"book-4.png"},
+  {id:5,title:"Secrets of the East",author:"Z. Li",price:499,discount:40,language:"Chinese",genre:"Mystery",img:"book-5.png"},
+  {id:6,title:"Thrilling Adventures",author:"B. Explorer",price:359,discount:15,language:"English",genre:"Action",img:"book-6.png"},
+  {id:7,title:"Mystery Island",author:"C. Detective",price:429,discount:20,language:"English",genre:"Mystery",img:"book-7.png"},
+  {id:8,title:"Fun Times",author:"J. Jester",price:279,discount:5,language:"English",genre:"Humour",img:"book-8.png"},
+  {id:9,title:"Spreading Love",author:"K. Scholar",price:319,discount:30,language:"French",genre:"Love",img:"book-9.png"},
+  {id:10,title:"Eastern Secrets",author:"L. Zen",price:449,discount:35,language:"Chinese",genre:"Mystery",img:"book-10.png"}
+];
+
+let filters={search:'',priceMin:null,priceMax:null,discountRange:'any',languages:[],genre:'all',sortBy:'relevance',page:1,perPage:6};
+let likedBooks=new Set();
+let cart=JSON.parse(localStorage.getItem('cart'))||{};
+let showOnlyLiked=false;
+
+// Render functions
+function applyFilters(){ 
+  filters.search=document.getElementById('searchInput').value.trim(); 
+  filters.priceMin=document.getElementById('priceMin').value?Number(document.getElementById('priceMin').value):null; 
+  filters.priceMax=document.getElementById('priceMax').value?Number(document.getElementById('priceMax').value):null; 
+  filters.discountRange=document.getElementById('discountSelect').value; 
+  filters.languages=Array.from(document.querySelectorAll('.lang-check:checked')).map(c=>c.value); 
+  filters.genre=document.getElementById('genreSelect').value; 
+  filters.sortBy=document.getElementById('sortBy').value; 
+  filters.page=1; 
+  renderBooks(); 
+}
+
+function renderBooks(){
+  const container=document.getElementById('booksGrid'); container.innerHTML='';
+
+  let results=BOOKS.filter(b=>{
+    if(showOnlyLiked && !likedBooks.has(b.id)) return false;
+    if(filters.search && !b.title.toLowerCase().includes(filters.search.toLowerCase()) && !b.author.toLowerCase().includes(filters.search.toLowerCase())) return false;
+    if(filters.priceMin!==null && b.price<filters.priceMin) return false;
+    if(filters.priceMax!==null && b.price>filters.priceMax) return false;
+    if(filters.discountRange!=='any'){ let [lo,hi]=filters.discountRange.split('-').map(Number); if(b.discount<lo || b.discount>hi) return false; }
+    if(filters.languages.length>0 && !filters.languages.includes(b.language)) return false;
+    if(filters.genre!=='all' && b.genre!==filters.genre) return false;
+    return true;
+  });
+
+  if(filters.sortBy==='price-asc') results.sort((a,b)=>a.price-b.price);
+  if(filters.sortBy==='price-desc') results.sort((a,b)=>b.price-a.price);
+
+  const total=results.length, start=(filters.page-1)*filters.perPage, paged=results.slice(start,start+filters.perPage);
+
+  paged.forEach(b=>{
+    const col=document.createElement('div'); col.className='col-6 col-md-4';
+    col.innerHTML=`<div class="card book-card">
+      <i class="fa fa-heart like-btn ${likedBooks.has(b.id)?'liked':''}" data-id="${b.id}"></i>
+      <img src="${b.img}" class="card-img-top" alt="${b.title}">
+      <div class="card-body d-flex flex-column">
+        <h6>${b.title}</h6>
+        <p>${b.author}</p>
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+          <div><span class="fw-bold">Rs.${b.price}</span> <small class="text-success">${b.discount}% off</small></div>
+          <button class="btn btn-sm btn-primary add-cart" data-id="${b.id}">Add</button>
+        </div>
+      </div>
+    </div>`;
+    container.appendChild(col);
+  });
+
+  renderPagination(Math.ceil(total/filters.perPage));
+  updateBadges();
+  attachEvents();
+}
+
+function renderPagination(totalPages){ 
+  const ul=document.getElementById('pagination'); ul.innerHTML=''; 
+  for(let i=1;i<=totalPages;i++){ 
+    const li=document.createElement('li'); 
+    li.className=`page-item ${i===filters.page?'active':''}`; 
+    li.innerHTML=`<a class="page-link" href="#">${i}</a>`; 
+    li.onclick=e=>{ e.preventDefault(); filters.page=i; renderBooks(); }; 
+    ul.appendChild(li); 
+  } 
+}
+
+function updateBadges(){ 
+  const cartBadge=document.getElementById('cartBadge'); 
+  const likeDot=document.getElementById('likeDot'); 
+  const cartCount=Object.values(cart).reduce((a,b)=>a+b,0); 
+  cartBadge.style.display=cartCount>0?'flex':'none'; 
+  cartBadge.innerText=cartCount; 
+  likeDot.style.display=likedBooks.size>0?'flex':'none'; 
+}
+
+function attachEvents(){
+  document.querySelectorAll('.like-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      const id=Number(btn.dataset.id); 
+      likedBooks.has(id)?likedBooks.delete(id):likedBooks.add(id); 
+      btn.classList.toggle('liked'); 
+      showOnlyLiked = likedBooks.size>0; // Show only liked books if any liked
+      renderBooks();
+    }; 
+  });
+  document.querySelectorAll('.add-cart').forEach(btn=>{
+    btn.onclick=()=>{
+      const id=Number(btn.dataset.id); 
+      cart[id]=(cart[id]||0)+1; 
+      localStorage.setItem('cart',JSON.stringify(cart)); 
+      updateBadges(); 
+      alert(`Added "${BOOKS.find(b=>b.id===id).title}" to cart`);
+    }; 
+  });
+}
+
+// Buttons
+document.getElementById('applyFilters').onclick=applyFilters;
+document.getElementById('resetFilters').onclick=()=>{ 
+  document.getElementById('searchInput').value=''; document.getElementById('priceMin').value=''; document.getElementById('priceMax').value=''; 
+  document.getElementById('discountSelect').value='any'; document.querySelectorAll('.lang-check').forEach(c=>c.checked=false); 
+  document.getElementById('genreSelect').value='all'; document.getElementById('sortBy').value='relevance'; 
+  filters={search:'',priceMin:null,priceMax:null,discountRange:'any',languages:[],genre:'all',sortBy:'relevance',page:1,perPage:6}; 
+  showOnlyLiked = false;
+  renderBooks();
+};
+
+
+function logout() {
+  const confirmLogout = confirm("Are you sure you want to log out?");
+  if (confirmLogout) {
+    // Clear any saved session/cart data
+    localStorage.removeItem('cart');
+    localStorage.removeItem('likedBooks');
+    alert("You have been logged out successfully!");
+    window.location.href = "login.html";
+  }
+}
+
+// Autocomplete function
+function setupAutocomplete(inputId, listId){
+  const input = document.getElementById(inputId);
+  const list = document.getElementById(listId);
+  input.addEventListener('input', function(){
+    const val=this.value.toLowerCase(); list.innerHTML='';
+    if(!val){list.style.display='none'; return;}
+    BOOKS.filter(b=>b.title.toLowerCase().includes(val) || b.author.toLowerCase().includes(val))
+         .forEach(b=>{
+      const item=document.createElement('div');
+      item.className='autocomplete-item';
+      item.innerText=`${b.title} by ${b.author}`;
+      item.onclick=()=>{input.value=b.title; list.style.display='none';};
+      list.appendChild(item);
+    });
+    list.style.display=list.children.length?'block':'none';
+  });
+}
+
+setupAutocomplete('mainSearch','autocomplete');
+setupAutocomplete('searchInput','autocompleteSidebar');
+
+// Initialize
+renderBooks(); 
+document.getElementById('year').innerText=new Date().getFullYear();
+</script>
+</body>
+</html>

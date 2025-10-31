@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us</title>
+
+<!-- Local Bootstrap CSS -->
+<link href="C:/Users/LENOVO/Desktop/UIUXProject/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f8fbff;
+  margin: 0;
+}
+
+/* Navbar */
+.navbar {
+  background: #257cfd;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+}
+
+.nav-link {
+  color: white !important;
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+.nav-link:hover {
+  color: #ffeb3b !important;
+  text-decoration: underline;
+}
+
+.nav-logo img {
+  max-height: 50px;
+  border-radius: 50%;
+}
+
+/* Banner Section */
+.banner-section {
+  background-image: url('ab.png');
+  background-size: cover;
+  background-position: center;
+  height: 450px;
+  position: relative;
+  margin-bottom: 60px;
+}
+
+/* About Text Section */
+.about-text {
+  max-width: 900px;
+  margin: 0 auto 60px auto;
+  text-align: center;
+  padding: 0 20px;
+  animation: fadeIn 1.2s ease forwards;
+  opacity: 0;
+}
+
+.about-text h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #257cfd;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  font-size: 1.15rem;
+  color: #333;
+  line-height: 1.7;
+}
+
+.about-text span.highlight {
+  color: #ff7f50;
+  font-weight: 600;
+}
+
+/* Read More */
+.read-more-content {
+  display: none;
+  margin-top: 10px;
+}
+
+#readMoreBtn {
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 12px 28px;
+  margin-top: 20px;
+  transition: 0.3s;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#readMoreBtn:hover {
+  background: #1a5edc;
+  transform: scale(1.05);
+}
+
+/* Mission & Vision */
+.info-section {
+  padding: 80px 20px;
+  background-color: lightgray;
+}
+
+.info-section h3 {
+  color: #257cfd;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 1.9rem;
+}
+
+.info-section p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.info-section img {
+  border-radius: 5px;
+  width: 100%;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  margin-bottom: 20px;
+}
+
+.info-section img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+footer {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 30px 20px;
+  font-weight: 500;
+}
+
+footer a {
+  color: white;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  transition: 0.3s;
+}
+
+footer a:hover {
+  color: #ffcc33;
+  transform: scale(1.2);
+}
+
+/* Logout Button */
+#logoutBtn {
+  background-color: #dc3545;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+#logoutBtn:hover {
+  background-color: #c82333;
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-text h1 { font-size: 2rem; }
+  .about-text p { font-size: 1rem; }
+  .info-section h3 { font-size: 1.5rem; }
+  .info-section p { font-size: 1rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand nav-logo" href="home.html"><img src="logo.jpg" alt="Logo"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAbout">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarAbout">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="home.html#arrivals">Arrivals</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="books.html">Books</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+      </ul>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Banner Section -->
+<section class="banner-section"></section>
+
+<!-- About Us Text -->
+<section class="about-text">
+  <h1>About <span class="highlight">Our Site</span></h1>
+  <p>At <span class="highlight">Book Store</span>, every book opens a new world of imagination and creativity. Our curated collection inspires readers of all ages to explore, learn, and enjoy the joy of reading.</p>
+  <div class="read-more-content">
+    <p>From thrilling fiction and enlightening non-fiction to delightful children's tales and academic works, we ensure every reader finds their perfect book. Our mission is to make reading accessible, engaging, and an enriching lifelong habit.</p>
+  </div>
+  <button id="readMoreBtn">Read More</button>
+</section>
+
+<!-- Mission -->
+<section class="info-section">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-md-6">
+        <img src="aboutbanner.png" alt="Our Mission" class="img-fluid shadow-lg">
+      </div>
+      <div class="col-md-6">
+        <h3>Our Mission</h3>
+        <p>To make reading seamless and enjoyable by curating quality books and delivering them with care and passion. We aim to inspire the next generation of readers through innovation and accessibility. We strive to make literature accessible, enjoyable, and transformative by providing exceptional customer experiences, personalized recommendations, and a welcoming community for book lovers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vision -->
+<section class="info-section bg-light">
+  <div class="container">
+    <div class="row align-items-center flex-md-row-reverse gy-4">
+      <div class="col-md-6">
+        <img src="image.PNG" alt="Our Vision" class="img-fluid shadow-lg">
+      </div>
+      <div class="col-md-6">
+        <h3>Our Vision</h3>
+        <p>We envision a global community of readers sharing ideas, stories, and creativity—where literature connects people and transcends boundaries. To inspire a lifelong love of reading by providing diverse, engaging, and accessible books. We aim to connect readers globally, support authors, and create a vibrant community where imagination, learning, and creativity thrive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-icons">
+    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+  </div>
+  <p class="mt-3 mb-0">&copy; <span id="year"></span> <strong>Book Bloom</strong> — All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="C:/Users/LENOVO/Desktop/UIUXProject/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script>
+// Auto year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Read More toggle
+const btn = document.getElementById('readMoreBtn');
+const content = document.querySelector('.read-more-content');
+let expanded = false;
+btn.addEventListener('click', () => {
+  expanded = !expanded;
+  content.style.display = expanded ? 'block' : 'none';
+  btn.textContent = expanded ? 'Read Less' : 'Read More';
+});
+
+// Logout confirmation
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  if (confirm("Are you sure you want to logout?")) {
+    alert("You have been logged out successfully!");
+    window.location.href = "login.html";
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.back-arrow {
+  position: fixed;
+  top: 20px;
+  left: 25px;
+  font-size: 2rem;
+  color: #fff;
+  text-decoration: none;
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.back-arrow:hover {
+  color: #ffd700; /* gold hover */
+  transform: scale(1.2);
+}
+
+
+	.col-0
+	{
+	  width:8.33%;
+	}
+	.col-1
+	{
+	  width:12%; 
+	}						
+	.col-2
+	{ 
+	  width: 16.66%;
+	}
+	.col-3
+	{ 
+	  width: 25%;
+	}		
+	.col-4
+	{ 
+	  width: 33.33%; 
+	}
+	.col-5
+	{
+   	  width: 41.66%;
+	}	
+	.col-6
+	{ 
+	  width: 50%;
+	}
+	.col-7
+	{
+   	  width: 58.33%; 
+	}
+	.col-8
+	{
+	  width:  66.66%;
+	}
+	.col-9
+	{ 
+	  width: 75%; 
+	}
+	.col-10
+	{ 
+	  width: 83.33%; 
+	}
+	.col-11
+	{ 
+	  width:  91.66%;
+	}
+	.col-12
+	{ 
+	  width: 100%; 
+	}
+	
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #EB820A;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+#loader img {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 15px;
+  border-radius:50px;
+}
+#loader p {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+
+body {
+  background: url('banner3.jpg') no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 900px;
+  max-width: 95%;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+
+.left-section {
+  flex: 1;
+  padding: 50px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: rgba(128,128,128,0.7);
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.3);
+}
+.left-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+.left-section p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+
+.right-section {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background-color: rgba(37, 124, 253, 0.7);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+}
+
+.right-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+.right-section p {
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+input[type="text"],
+input[type="password"] {
+  padding: 12px;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  color: #000;
+  transition: 0.3s;
+}
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: #257cfd;
+  box-shadow: 0 0 8px #257cfd;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+.remember-me input {
+  margin-right: 10px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  background: #28a745;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+button:hover {
+  background: #218838;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.extra-links {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.extra-links a {
+  color: white;
+  text-decoration: underline;
+}
+
+.error-message {
+  color: #ff4c4c;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  .left-section, .right-section {
+    padding: 30px;
+  }
+}
+</style>
+</head>
+<body>
+
+
+<a href="index.html" class="back-arrow" title="Go Back">&#8592;</a>
+
+<!-- Loader -->
+<div id="loader">
+  <img src="book.gif" alt="Loading...">
+  <p>Logging you in...</p>
+</div>
+
+
+<div class="container" id="mainContent">
+  <div class="left-section">
+    <h1>Welcome to Our Website</h1>
+    <p>Dive into a world of stories and knowledge. Explore our exclusive collection and unlock special offers!</p>
+  </div>
+  <div class="right-section">
+    <h2>Login</h2><br>
+    <p>Login to access your bookstore account.</p>
+    <form id="loginForm">
+      <div>
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username">
+        <div class="error-message" id="usernameError">Username is required</div>
+        <div class="error-message" id="usernamePatternError">Username must be atleast 3-12 characters</div>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+        <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+      </div>
+      <div class="remember-me">
+        <input type="checkbox" id="rememberMe">
+        <label for="rememberMe">Remember Me</label>
+      </div>
+      <button type="submit">LOGIN</button><br>
+      <div class="extra-links">
+        New user? <a href="s.html">Sign Up</a> | <a href="#">Forgot your password?</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const loader = document.getElementById('loader');
+  const mainContent = document.getElementById('mainContent');
+  const usernameError = document.getElementById('usernameError');
+  const usernamePatternError = document.getElementById('usernamePatternError');
+  const passwordError = document.getElementById('passwordError');
+
+  let isValid = true;
+  const usernamePattern = /^[A-Za-z][A-Za-z0-9_]{2,11}$/;
+
+  if (username === "") {
+    usernameError.style.display = 'block';
+    usernamePatternError.style.display = 'none';
+    isValid = false;
+  } else if (!usernamePattern.test(username)) {
+    usernameError.style.display = 'none';
+    usernamePatternError.style.display = 'block';
+    isValid = false;
+  } else {
+    usernameError.style.display = 'none';
+    usernamePatternError.style.display = 'none';
+  }
+
+  if (password.length < 6) {
+    passwordError.style.display = 'block';
+    isValid = false;
+  } else {
+    passwordError.style.display = 'none';
+  }
+
+  if (isValid) {
+    mainContent.style.display = 'none';
+    loader.style.display = 'flex';
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1500);
+  }
+});
+</script>
+
+</body>
+</html>

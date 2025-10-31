@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Registration</title>
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+  body 
+  {
+  background: url('sbg.PNG') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #fff;
+}
+
+.col-0
+	{
+	  width:8.33%;
+	}
+	.col-1
+	{
+	  width:12%; 
+	}						
+	.col-2
+	{ 
+	  width: 16.66%;
+	}
+	.col-3
+	{ 
+	  width: 25%;
+	}		
+	.col-4
+	{ 
+	  width: 33.33%; 
+	}
+	.col-5
+	{
+   	  width: 41.66%;
+	}	
+	.col-6
+	{ 
+	  width: 50%;
+	}
+	.col-7
+	{
+   	  width: 58.33%; 
+	}
+	.col-8
+	{
+	  width:  66.66%;
+	}
+	.col-9
+	{ 
+	  width: 75%; 
+	}
+	.col-10
+	{ 
+	  width: 83.33%; 
+	}
+	.col-11
+	{ 
+	  width:  91.66%;
+	}
+	.col-12
+	{ 
+	  width: 100%; 
+	}
+	
+.box {
+  background: #fff;
+  padding: 40px 50px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 0 25px rgba(0,123,255,0.4);
+  border: 2px solid #007bff33;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.box h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  color: #007bff;
+  text-shadow: 1px 1px 5px rgba(0,123,255,0.3);
+}
+
+/* Form paragraph links */
+.box p a {
+  color: #007bff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.box p a:hover {
+  letter-spacing: 1px;
+  color: #0056b3;
+}
+
+/* Form styling */
+form {
+  display: flex;
+  flex-direction: column;
+}
+form label {
+  margin-top: 15px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #333;
+  width: 100%;
+}
+form input {
+  padding: 12px 15px;
+  margin-top: 5px;
+  border: 2px solid #007bff50;
+  background: #fff;
+  font-size: 1rem;
+  transition: 0.3s;
+  box-shadow: 0 0 5px rgba(0,123,255,0.2);
+  width: 100%;
+  border-radius: 0;
+}
+form input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 12px rgba(0,123,255,0.6);
+}
+
+/* Custom checkbox */
+#box {
+  display: flex;
+  align-items: center;
+  margin-top: 15px;
+}
+#box input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #007bff;
+  position: relative;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#box input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 6px;
+  height: 12px;
+  border: solid #007bff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#box span {
+  margin-left: 10px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* Button */
+form button {
+  margin-top: 25px;
+  padding: 12px 0;
+  border: none;
+  background: linear-gradient(to right, #007bff, #0056b3);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 12px rgba(0,123,255,0.5);
+}
+form button:hover {
+  background: linear-gradient(to right, #0056b3, #007bff);
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px rgba(0,123,255,0.7);
+}
+
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #EB820A;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+#loader img {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 15px;
+  border-radius:50px;
+}
+#loader p {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Error messages */
+.error {
+  color: #ff4c4c;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  display: none;
+}
+
+/* Responsive */
+@media only screen and (max-width: 600px) {
+  .box {
+    width: 90%;
+  }
+  form input, form button {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+   <div id="loader">
+     <img src="book.gif" alt="Loading...">
+   <p>Logging you in...</p>
+  </div>
+  <h1>SIGNIN FORM</h1>
+  <form id="frm" novalidate>
+    <label>USER NAME</label>
+    <input type="text" id="name" name="username" placeholder="Username">
+    <div class="error" id="nameError">Username must contain only alphabets and be at least 3 letters</div>
+
+    <label>EMAIL</label>
+    <input type="email" id="mail" name="email" placeholder="Your Email">
+    <div class="error" id="mailError">Enter a valid email</div>
+
+    <label>PASSWORD</label>
+    <input type="password" id="p" name="password" placeholder="Password">
+    <div class="error" id="passError"></div>
+
+    <label>RE-ENTER PASSWORD</label>
+    <input type="password" name="rpassword" id="cp" placeholder="Re-Enter Password">
+    <div class="error" id="cpError"></div>
+
+    <div id="box">
+      <input type="checkbox" id="cb">
+      <span>Accept the Terms and Privacy Policy</span>
+    </div>
+    <div class="error" id="cbError">You must accept the terms</div>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+// Custom validation and redirect
+document.getElementById('frm').addEventListener('submit', function(e){
+  e.preventDefault();
+  let valid = true;
+
+  const name = document.getElementById('name');
+  const mail = document.getElementById('mail');
+  const loader = document.getElementById('loader');
+  const pass = document.getElementById('p');
+  const cp = document.getElementById('cp');
+  const cb = document.getElementById('cb');
+
+  
+  const namePattern = /^[A-Za-z]{3,}$/;
+  if(!name.value.match(namePattern)){
+    document.getElementById('nameError').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('nameError').style.display = 'none';
+  }
+
+ 
+  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if(!mail.value.match(emailPattern)){
+    document.getElementById('mailError').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('mailError').style.display = 'none';
+  }
+
+  
+  const passError = document.getElementById('passError');
+  if(pass.value.trim() === ""){
+    passError.textContent = "Password is required";
+    passError.style.display = "block";
+    valid = false;
+  } else if(pass.value.length < 6){
+    passError.textContent = "Password must be at least 6 characters long";
+    passError.style.display = "block";
+    valid = false;
+  } else {
+    passError.style.display = "none";
+  }
+
+  
+  const cpError = document.getElementById('cpError');
+  if(cp.value.trim() === ""){
+    cpError.textContent = "Please confirm your password";
+    cpError.style.display = "block";
+    valid = false;
+  } else if(cp.value !== pass.value){
+    cpError.textContent = "Passwords do not match. Please re-enter";
+    cpError.style.display = "block";
+    valid = false;
+  } else {
+    cpError.style.display = "none";
+  }
+
+  
+  if(!cb.checked){
+    document.getElementById('cbError').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('cbError').style.display = 'none';
+  }
+
+  
+  if(valid){
+    alert("Form submitted successfully!");
+	loader.style.display = 'flex';
+	setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1500);
+  }
+});
+
+
+const passwordField = document.getElementById('p');
+const confirmField = document.getElementById('cp');
+confirmField.addEventListener('input', () => {
+  const errorDiv = document.getElementById('cpError');
+  if(confirmField.value && confirmField.value !== passwordField.value){
+    errorDiv.textContent = "Passwords do not match.";
+    errorDiv.style.display = 'block';
+  } else {
+    errorDiv.style.display = 'none';
+  }
+});
+</script>
+
+</body>
+</html>

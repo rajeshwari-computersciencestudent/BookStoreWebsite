@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Cart Page</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  .thumb { width: 60px; height: 60px; object-fit: cover; }
+  .navbar {  background:#257cfd;  }
+  .navbar-brand img { height: 40px; border-radius: 50%; }
+  .btn-outline-primary, .btn-outline-primary:focus, .btn-outline-primary:hover {
+    border-color: white;
+    color: white;
+  }
+  .btn-outline-primary:hover {
+    background-color: white;
+    color: #257cfd;
+  }
+	.col-0
+	{
+	  width:8.33%;
+	}
+	.col-1
+	{
+	  width:12%; 
+	}						
+	.col-2
+	{ 
+	  width: 16.66%;
+	}
+	.col-3
+	{ 
+	  width: 25%;
+	}		
+	.col-4
+	{ 
+	  width: 33.33%; 
+	}
+	.col-5
+	{
+   	  width: 41.66%;
+	}	
+	.col-6
+	{ 
+	  width: 50%;
+	}
+	.col-7
+	{
+   	  width: 58.33%; 
+	}
+	.col-8
+	{
+	  width:  66.66%;
+	}
+	.col-9
+	{ 
+	  width: 75%; 
+	}
+	.col-10
+	{ 
+	  width: 83.33%; 
+	}
+	.col-11
+	{ 
+	  width:  91.66%;
+	}
+	.col-12
+	{ 
+	  width: 100%; 
+	}
+	
+  /* Footer Styling from index.html */
+  footer { 
+    background:#000; 
+    color:#fff; 
+    text-align:center; 
+    padding:30px 0; 
+    margin-top:40px; 
+  }
+  .footer-icons a { 
+    color:white; 
+    margin:0 10px; 
+    font-size:1.5rem; 
+    transition:0.3s; 
+  }
+  .footer-icons a:hover { 
+    color:#ffcc33; 
+    transform:scale(1.2); 
+  }
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="home.html">
+      <img src="logo.jpg" alt="BookStore Logo" />
+    </a>
+    <div>
+      <a class="btn btn-outline-primary btn-sm" href="books.html">Continue Shopping</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <h3>Your Cart</h3>
+  <div id="cartArea"></div>
+
+  <!-- Simple Coupon Form -->
+  <form id="couponForm" class="mt-3" style="max-width:350px;">
+    <div class="d-flex gap-2">
+      <input
+        id="coupon"
+        type="text"
+        class="form-control"
+        placeholder="Enter 8-digit code"
+        maxlength="8"
+      />
+      <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+    </div>
+    <!-- Message on next line -->
+    <div id="message" style="margin-top:5px;"></div>
+  </form>
+
+  <div class="mt-3 d-flex justify-content-end">
+    <a href="info.html" class="btn btn-success">Proceed To Checkout</a>
+  </div>
+</div><br><br><br><br><br><br>
+
+<!-- Footer from index.html -->
+<footer>
+  <div class="footer-icons">
+    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+  </div>
+  <p class="mt-3 mb-0">&copy; <span id="year"></span> <strong>Book Bloom</strong> — All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const ALL_BOOKS = {
+    1: { id: 1, title: "Action Packed", price: 299, img: "book-1.png" },
+    2: { id: 2, title: "Mystery Manor", price: 399, img: "book-2.png" },
+    3: { id: 3, title: "Laugh Out Loud", price: 249, img: "book-3.png" },
+    4: { id: 4, title: "General Knowledge", price: 199, img: "book-4.png" },
+    5: { id: 5, title: "Secrets of the East", price: 499, img: "book-5.png" },
+    6: { id: 6, title: "Action: Reloaded", price: 349, img: "book-6.png" },
+    7: { id: 7, title: "Humour Moments", price: 179, img: "book-7.png" },
+    8: { id: 8, title: "Modern Science", price: 599, img: "book-8.png" },
+    9: { id: 9, title: "Lost City", price: 289, img: "book-9.png" },
+    10: { id: 10, title: "Action Chronicles", price: 459, img: "book-10.png" }
+  };
+
+  function loadCart() {
+    const cart = JSON.parse(localStorage.getItem("cart") || "{}");
+    const container = document.getElementById("cartArea");
+    container.innerHTML = "";
+    const keys = Object.keys(cart);
+    if (keys.length === 0) {
+      container.innerHTML = '<div class="alert alert-info">Your cart is empty.</div>';
+      return;
+    }
+
+    let subtotal = 0;
+    const table = document.createElement("table");
+    table.className = "table";
+    table.innerHTML = `<thead><tr><th></th><th>Title</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>`;
+    const tbody = document.createElement("tbody");
+
+    keys.forEach(k => {
+      const qty = cart[k];
+      const book = ALL_BOOKS[k];
+      if (!book) return;
+      const row = document.createElement("tr");
+      const total = book.price * qty;
+      subtotal += total;
+      row.innerHTML = `<td><img src="${book.img}" class="thumb"></td>
+        <td>${book.title}</td>
+        <td>₹${book.price}</td>
+        <td>
+          <div class="input-group input-group-sm" style="width:110px">
+            <button class="btn btn-outline-secondary btn-decr" data-id="${k}">-</button>
+            <input class="form-control text-center qty-input" data-id="${k}" value="${qty}">
+            <button class="btn btn-outline-secondary btn-incr" data-id="${k}">+</button>
+          </div>
+        </td>
+        <td>₹${total}</td>
+        <td><button class="btn btn-sm btn-danger btn-remove" data-id="${k}">Remove</button></td>`;
+      tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    container.appendChild(table);
+
+    const totals = document.createElement("div");
+    totals.className = "mt-3 text-end";
+    const delivery = 50;
+    const grand = subtotal + delivery;
+    totals.innerHTML = `<p>Subtotal: <strong>₹${subtotal}</strong></p>
+      <p>Delivery Fee: ₹${delivery}</p>
+      <p>Total: <strong>₹${grand}</strong></p>`;
+    container.appendChild(totals);
+
+    // Cart button actions
+    document.querySelectorAll(".btn-remove").forEach(b =>
+      b.addEventListener("click", e => {
+        const id = e.currentTarget.dataset.id;
+        const c = JSON.parse(localStorage.getItem("cart") || "{}");
+        delete c[id];
+        localStorage.setItem("cart", JSON.stringify(c));
+        loadCart();
+      })
+    );
+
+    document.querySelectorAll(".btn-decr").forEach(b =>
+      b.addEventListener("click", e => {
+        const id = e.currentTarget.dataset.id;
+        const c = JSON.parse(localStorage.getItem("cart") || "{}");
+        if (c[id] > 1) c[id]--;
+        else delete c[id];
+        localStorage.setItem("cart", JSON.stringify(c));
+        loadCart();
+      })
+    );
+
+    document.querySelectorAll(".btn-incr").forEach(b =>
+      b.addEventListener("click", e => {
+        const id = e.currentTarget.dataset.id;
+        const c = JSON.parse(localStorage.getItem("cart") || "{}");
+        c[id] = (c[id] || 0) + 1;
+        localStorage.setItem("cart", JSON.stringify(c));
+        loadCart();
+      })
+    );
+
+    document.querySelectorAll(".qty-input").forEach(inp =>
+      inp.addEventListener("change", e => {
+        const id = e.target.dataset.id;
+        let v = parseInt(e.target.value) || 1;
+        if (v < 1) v = 1;
+        const c = JSON.parse(localStorage.getItem("cart") || "{}");
+        c[id] = v;
+        localStorage.setItem("cart", JSON.stringify(c));
+        loadCart();
+      })
+    );
+  }
+
+  // Simple Coupon Validation
+  const form = document.getElementById("couponForm");
+  const couponInput = document.getElementById("coupon");
+  const messageDiv = document.getElementById("message");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const value = couponInput.value.trim();
+    const pattern = /^[A-Za-z0-9]{8}$/;
+
+    if (pattern.test(value)) {
+      couponInput.style.borderColor = "green";
+      messageDiv.style.color = "green";
+      messageDiv.innerText = "Coupon applied successfully!";
+      alert("Coupon applied: " + value.toUpperCase());
+    } else {
+      couponInput.style.borderColor = "red";
+      messageDiv.style.color = "red";
+      messageDiv.innerText = "Enter exactly 8 letters or numbers.";
+    }
+  });
+
+  couponInput.addEventListener("input", () => {
+    couponInput.style.borderColor = "";
+    messageDiv.innerText = "";
+  });
+
+  // Footer year
+  document.getElementById("year").innerText = new Date().getFullYear();
+
+  loadCart();
+</script>
+</body>
+</html>

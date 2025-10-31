@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Home Page</title>
+		<link href="C:/Users/LENOVO/Desktop/UIUXProject/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+		<style>
+		*
+		{
+			box-sizing: border-box;
+			transition: all 0.3s ease-in-out;
+		}
+		body 
+		{ 
+			background: #f8fbff; 
+			font-family: 'Poppins', sans-serif; 
+		}
+
+		.navbar 
+		{ 
+			background: #257cfd;
+			box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+		}
+		
+		.nav-link 
+		{ 
+			color: white !important; 
+			font-weight: 500;
+			margin-right: 10px;
+		}
+		
+		.nav-link:hover 
+		{ 
+			color: #ffeb3b !important;
+			text-decoration: underline;
+		}
+		
+		.nav-logo img 
+		{ 
+			max-height: 50px; 
+			border-radius: 50%; 
+		}
+		
+		.nav-icons 
+		{ 
+			font-size: 1.5rem; color: white;
+			margin: 0 15px; 
+			position: relative; 
+			cursor: pointer;
+		}
+		
+		.like-dot
+		{ 
+			position: absolute; 
+			top: -5px; right: -2px; 
+			width: 12px; 
+			height: 12px; 
+			background: red;
+			border-radius: 50%; 
+			display: none;
+		}
+
+
+	#loginBtn 
+	{
+		background-color: orange;
+		color: white;
+		font-weight: 600;
+		border: none;
+		border-radius: 5px;
+		padding: 8px 18px;
+		transition: 0.3s;
+	}
+
+	#loginBtn:hover 
+	{
+		background-color: #e69500;
+		transform: scale(1.05);
+	}
+
+	.search-bar 
+	{
+		position: relative; 
+	}
+	
+	.search-bar input 
+	{ 
+		padding: 5px 15px;
+		margin-right: 10px; 
+		border-radius: 5px;
+		border: none; 
+		width: 160px; 
+	}
+	
+	.search-bar input:focus 
+	{
+		outline: none; 
+		width: 220px; 
+		border: 2px solid #ffd700; 
+	}
+	
+	.search-bar button 
+	{
+		background: #ffb347;
+		color: white; 
+		border: none; 
+		border-radius: 50%; 
+		width: 33px;
+		height: 35px;
+	}
+	
+	.search-bar button:hover 
+	{
+		background-color: #ffcc33;
+	}
+	
+	.autocomplete-list
+	{ 
+		position: absolute;
+		top: 40px; left: 0; 
+		width: 220px;
+		background: white; 
+		border-radius: 5px;
+		box-shadow: 0 4px 8px rgba(0,0,0,0.15); 
+		z-index: 1000; 
+		display: none; 
+		overflow: hidden;
+	}
+	
+	.autocomplete-item 
+	{
+		padding: 8px 12px;
+		cursor: pointer; 
+		text-align: left; 
+	}
+	
+	.autocomplete-item:hover 
+	{ 
+		background: #eaf1ff; 
+		color: #007bff;
+	}
+
+	.banner 
+	{ 
+		position: relative; 
+		width: 100%; 
+		height: 420px; 
+		overflow: hidden; 
+		box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+	}
+	
+	.banner figure
+	{ 
+		width: 500%;
+		margin: 0;
+		left: 0; 
+		position: relative;
+		animation: slider 20s infinite; 
+	}
+	
+	.banner figure img 
+	{
+		float: left; 
+		width: 20%;
+		height: 420px; 
+		object-fit: cover;
+		filter: brightness(90%);
+	}
+	
+	@keyframes slider 
+	{
+	0%,20%
+	{
+	left:0;
+	}
+	25%,45%
+	{
+	left:-100%;
+	}
+	50%,70%
+	{
+	left:-200%;
+	}
+	75%,90%
+	{
+	left:-300%;
+	}
+	95%,100%
+	{
+	left:-400%;
+	} 
+	}
+	.banner-text
+	{
+		position: absolute; 
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		color: white; 
+		text-align: center; 
+		text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+		margin-left:40px;
+	}
+	
+	.banner-text h1 
+	{
+		font-size: 2.2rem; 
+		font-weight: 700;
+	}
+	
+	.banner-text p
+	{ 
+		font-size: 1.1rem;
+		margin-bottom: 15px;
+	}
+	
+	.banner-text .btn 
+	{ 
+		background-color: #ffb347; 
+		color: #000;
+		font-weight: bold; 
+		border: none;
+		border-radius: 30px;
+		padding: 10px 20px;
+	}
+	.banner-text .btn:hover
+	{ 
+		background-color: #ffcc33;
+		transform: scale(1.05); 
+	}
+
+	.scroll-container 
+	{
+		display: flex;
+		gap: 20px;
+		overflow-x: auto;
+		scroll-behavior: smooth;
+		padding: 15px 10px;
+	}
+
+	.scroll-container::-webkit-scrollbar
+	{
+	  height: 8px;
+	}
+
+	.scroll-container::-webkit-scrollbar-thumb 
+	{
+	  background: linear-gradient(90deg, #007bff, #257cfd);
+	  border-radius: 4px;
+	}
+
+	.scroll-container::-webkit-scrollbar-track
+	{
+	  background: #f1f1f1;
+	}
+
+	.scroll-container .book-card 
+	{
+	  flex: 0 0 220px;
+	}
+
+	
+	.book-card {
+	  border-radius: 5px;
+	  overflow: hidden;
+	  background: linear-gradient(180deg, #fff, #f0f7ff);
+	  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+	  transition: 0.4s;
+	  text-align: center;
+	  position: relative;
+	}
+
+	.book-card:hover {
+	  transform: translateY(-8px) scale(1.05);
+	}
+
+	.book-card img {
+	  width: 100%;
+	  height: 230px;
+	  object-fit: cover;
+	}
+
+	.book-card h6 {
+	  margin: 10px 0 3px;
+	  font-weight: 600;
+	}
+
+	.book-card p {
+	  margin: 0;
+	  color: #555;
+	  font-size: 0.95rem;
+	}
+
+	.like-btn {
+	  position: absolute;
+	  top: 10px;
+	  right: 10px;
+	  font-size: 20px;
+	  color: #999;
+	  cursor: pointer;
+	}
+
+	.like-btn.liked {
+	  color: red;
+	  transform: scale(1.2);
+	}
+
+	.add-btn {
+	  background: linear-gradient(90deg, #257cfd, #1e62d0);
+	  color: white;
+	  border: none;
+	  padding: 8px 0;
+	  width: 100%;
+	  cursor: pointer;
+	  font-weight: 600;
+	  border-radius: 5px;
+	}
+
+	.add-btn:hover {
+	  background: linear-gradient(90deg, #0056b3, #1e62d0);
+	}
+
+	
+	#reviews {
+	  background: #f2f2f2;
+	  padding: 60px 0;
+	}
+
+	.reviews-scroll {
+	  display: flex;
+	  gap: 20px;
+	  overflow-x: auto;
+	  scroll-behavior: smooth;
+	  padding: 20px 10px;
+	}
+
+	.reviews-scroll::-webkit-scrollbar 
+	{
+	  height: 8px;
+	}
+
+	.reviews-scroll::-webkit-scrollbar-thumb 
+	{
+	  background: linear-gradient(90deg, #007bff, #257cfd);
+	  border-radius: 4px;
+	}
+
+	.review-card 
+	{
+	  flex: 0 0 240px;
+	  border-radius: 12px;
+	  padding: 18px;
+	  background: #fff;
+	  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+	  text-align: center;
+	  transition: 0.4s;
+	}
+
+	.review-card:hover 
+	{
+	  transform: scale(1.08);
+	}
+
+	.review-card img 
+	{
+	  width: 80px;
+	  height: 80px;
+	  border-radius: 50%;
+	  margin-bottom: 10px;
+	}
+
+	.review-stars 
+	{
+	  color: #FFD700;
+	  font-size: 1.1rem;
+	  margin-bottom: 10px;
+	}
+
+	
+	footer {
+	  background: #000;
+	  color: #fff;
+	  text-align: center;
+	  padding: 30px 0;
+	}
+
+	.footer-icons a
+	{
+	  color: white;
+	  margin: 0 10px;
+	  font-size: 1.5rem;
+	  transition: 0.3s;
+	}
+
+	.footer-icons a:hover 
+	{
+	  color: #ffcc33;
+	  transform: scale(1.2);
+	}
+
+	@media (max-width: 768px) 
+	{
+	  .banner 
+	  {
+		height: 260px;
+	  }
+
+	  .banner figure img 
+	  {
+		height: 260px;
+	  }
+
+	  .banner-text h1 
+	  {
+		font-size: 1.5rem;
+	  }
+	}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand nav-logo" href="#"><img src="logo.jpg" alt="Logo"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#arrivals">Arrivals</a></li>
+        <li class="nav-item"><a class="nav-link" href="befabt.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link nav-books" href="books.html" data-login="required">Books</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html" data-login="required">Contact Us</a></li>
+      </ul>
+
+      <div class="search-bar me-3">
+        <input type="text" id="searchInput" placeholder="Search books...">
+        <button type="button"><i class="fa fa-search"></i></button>
+        <div class="autocomplete-list" id="autocompleteList"></div>
+      </div>
+
+      <div class="d-flex align-items-center">
+        <a href="cart.html" class="btn position-relative text-white me-2" id="navCart">
+          <i class="fa fa-shopping-cart fs-5"></i>
+          <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+        </a>
+        <div class="position-relative me-3">
+          <i class="fa fa-heart nav-icons" id="navHeart"></i>
+          <span class="like-dot" id="likeDot"></span>
+        </div>
+        <button class="btn" id="loginBtn">Login</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<div class="banner">
+  <figure>
+    <img src="bs5.jpg"><img src="b5.jpg"><img src="bs1.jpg"><img src="bs2.jpeg"><img src="b6.jpg">
+  </figure>
+  <div class="banner-text">
+    <h1>Discover Your Next Favorite Book</h1>
+    <p>New arrivals, bestsellers & collections</p>
+    <a href="#arrivals" class="btn">Shop Books</a>
+  </div>
+</div>
+
+
+<section id="arrivals" class="py-5">
+  <div class="container text-center mb-4">
+    <h3>New Arrivals</h3>
+  </div>
+  <div class="container-fluid">
+    <div class="scroll-container" id="bookGrid"></div>
+  </div>
+</section>
+
+
+<section id="reviews">
+  <div class="text-center mb-4"><h3>Customer Reviews</h3></div>
+  <div class="reviews-scroll">
+    <div class="review-card"><img src="pic-2.png"><div class="review-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i></div><h6>Asha</h6><p>"Excellent collection and fast delivery!"</p></div>
+    <div class="review-card"><img src="pic-5.png"><div class="review-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div><h6>Ravi</h6><p>"Beautiful interface, loved the design."</p></div>
+    <div class="review-card"><img src="pic-6.png"><div class="review-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div><h6>Priya</h6><p>"Highly recommend! Best online bookstore."</p></div>
+    <div class="review-card"><img src="pic-3.png"><div class="review-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i></div><h6>Divya</h6><p>"Loved the offers and packaging!"</p></div>
+    <div class="review-card"><img src="pic-4.png"><div class="review-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div><h6>Manoj</h6><p>"Books delivered on time and in perfect condition."</p></div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+  <p class="mt-3 mb-0">&copy; 2025 <strong>Book Bloom</strong> — All Rights Reserved.</p>
+</footer>
+
+<script src="C:/Users/LENOVO/Desktop/UIUXProject/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+const BOOKS = [
+  {id:1,title:"Action Packed",price:299,img:"book-1.png"},
+  {id:2,title:"Mystery Manor",price:399,img:"book-2.png"},
+  {id:3,title:"Laugh Out Loud",price:249,img:"book-3.png"},
+  {id:4,title:"General Knowledge",price:199,img:"book-4.png"},
+  {id:5,title:"Secrets of the East",price:499,img:"book-5.png"},
+  {id:6,title:"Thrilling Adventures",price:359,img:"book-6.png"},
+  {id:7,title:"Mystery Island",price:429,img:"book-7.png"},
+  {id:8,title:"Fun Times",price:279,img:"book-8.png"}
+];
+
+let likedBooks = new Set();
+let cart = JSON.parse(localStorage.getItem('cart')) || {};
+let loggedIn = false;
+
+
+function renderBooks(filteredBooks = BOOKS){
+  const grid = document.getElementById('bookGrid');
+  grid.innerHTML = '';
+  filteredBooks.forEach(b=>{
+    const liked = likedBooks.has(b.id) ? 'liked' : '';
+    grid.innerHTML += `
+      <div class="book-card">
+        <i class="fa fa-heart like-btn ${liked}" data-id="${b.id}"></i>
+        <img src="${b.img}" alt="${b.title}">
+        <h6>${b.title}</h6>
+        <p>₹${b.price}</p>
+        <button class="add-btn" data-id="${b.id}">Add to Cart</button>
+      </div>`;
+  });
+  bindEvents();
+}
+
+
+function bindEvents(){
+  document.querySelectorAll('.like-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!loggedIn){ alert("Please login first!"); return; }
+      const id = +btn.dataset.id;
+      likedBooks.has(id)?likedBooks.delete(id):likedBooks.add(id);
+      btn.classList.toggle('liked');
+      updateBadges();
+    };
+  });
+  document.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!loggedIn){ alert("Please login first to add to cart!"); return; }
+      const id = +btn.dataset.id;
+      cart[id] = (cart[id]||0)+1;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateBadges();
+      alert(`"${BOOKS.find(b=>b.id===id).title}" added to cart!`);
+    };
+  });
+}
+
+// Update Badges
+function updateBadges(){
+  const cartBadge = document.getElementById('cartBadge');
+  const likeDot = document.getElementById('likeDot');
+  const cartCount = Object.values(cart).reduce((a,b)=>a+b,0);
+  cartBadge.textContent = cartCount;
+  cartBadge.style.display = cartCount>0?'inline-block':'none';
+  likeDot.style.display = likedBooks.size>0?'flex':'none';
+}
+
+
+document.getElementById('loginBtn').onclick = () => {
+  window.location.href = "login.html";
+};
+
+
+document.getElementById('navHeart').onclick = ()=>{
+  if(!loggedIn){ alert("Please login first!"); return; }
+  if(likedBooks.size===0){ alert("You haven't liked any books!"); return; }
+  renderBooks([...BOOKS].filter(b=>likedBooks.has(b.id)));
+};
+
+
+document.getElementById('navCart').onclick = e=>{
+  if(!loggedIn){ 
+    e.preventDefault(); 
+    alert("Please login first!"); 
+    return; // stops navigation
+  }
+};
+
+
+document.querySelectorAll('a[data-login="required"]').forEach(link=>{
+  link.addEventListener('click', function(e){
+    if(!loggedIn){ 
+      e.preventDefault(); 
+      alert("Please login first to access this page!"); 
+      return;
+    }
+  });
+});
+
+
+const searchInput = document.getElementById('searchInput');
+const listBox = document.getElementById('autocompleteList');
+searchInput.addEventListener('input', e=>{
+  const term = e.target.value.trim().toLowerCase();
+  if(!term){ listBox.style.display='none'; renderBooks(); return; }
+  const matches = BOOKS.filter(b=>b.title.toLowerCase().includes(term));
+  renderBooks(matches);
+  if(matches.length===0){ listBox.style.display='none'; return; }
+  listBox.innerHTML = matches.map(b=>`<div class="autocomplete-item" data-title="${b.title}">${b.title}</div>`).join('');
+  listBox.style.display='block';
+});
+listBox.addEventListener('click', e=>{
+  if(e.target.classList.contains('autocomplete-item')){
+    const val = e.target.dataset.title;
+    searchInput.value = val;
+    listBox.style.display='none';
+    renderBooks(BOOKS.filter(b=>b.title===val));
+  }
+});
+
+renderBooks();
+updateBadges();
+</script>
+</body>
+</html>
